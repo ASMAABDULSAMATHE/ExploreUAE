@@ -96,20 +96,6 @@ function isVisible(el) {
   return el.getBoundingClientRect().top < window.innerHeight - 40;
 }
 
-// Function to animate counting up numbers for elements with 'data-count' attribute
-function countUp(el) {
-  var end = parseInt(el.getAttribute('data-count'));
-  var current = 0;
-  var step = Math.ceil(end / 80);
-  var timer = setInterval(function () {
-    current = current + step;
-    if (current >= end) {
-      current = end;
-      clearInterval(timer);
-    }
-    el.innerHTML = el.getAttribute('data-plain') !== null ? current : addCommas(current);
-  }, 20);
-}
 
 // Function to check scroll position and trigger animations for elements in view
 function checkScroll() {
@@ -283,23 +269,15 @@ function sortTable() {
 
    
     var heading = this.textContent.trim();
-
     var isPrice = /price|cost|aed/i.test(heading);
-
-    
     var direction = this.getAttribute('data-d') === 'a' ? 'd' : 'a';
-
     this.setAttribute('data-d', direction);
 
     for (var pass = 0; pass < list.length - 1; pass++) {
-
         for (var j = 0; j < list.length - 1 - pass; j++) {
-
             var valueA = list[j].cells[column].textContent.trim();
             var valueB = list[j + 1].cells[column].textContent.trim();
-
             var result = compareValues(valueA, valueB, isPrice);
-
             if (direction === 'd') {
                 result = -result;
             }
@@ -352,46 +330,32 @@ if (quiz) {
 
         
         var questions = quiz.querySelectorAll('.quiz-question');
-
         var allAnswered = Array.from(questions).every(function (question) {
             return question.querySelector('input[type="radio"]:checked');
         });
-
         var output = document.getElementById('quizOut');
-
         if (!allAnswered) {
             output.textContent = 'Please answer all three questions!';
             return false;
         }
-
-        
         var scores = {};
-
         for (var i = 0; i < places.length; i++) {
             scores[places[i]] = 0;
         }
-
         var inputs = quiz.querySelectorAll('input[type="radio"]:checked');
-
         inputs.forEach(function (input) {
             if (scores[input.value] !== undefined) {
                 scores[input.value]++;
             }
         });
 
-        
         var highestScore = Math.max(...Object.values(scores));
-
-       
         var winners = places.filter(function (place) {
             return scores[place] === highestScore;
         });
 
-        
         var bestPlace = winners[Math.floor(Math.random() * winners.length)];
-
         output.textContent = 'Your match: ' + results[bestPlace];
-
         return false;
     };
 }
