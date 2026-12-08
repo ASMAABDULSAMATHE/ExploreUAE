@@ -96,6 +96,21 @@ function isVisible(el) {
   return el.getBoundingClientRect().top < window.innerHeight - 40;
 }
 
+// Function to animate counting up numbers for elements with 'data-count' attribute
+function countUp(el) {
+  var end = parseInt(el.getAttribute('data-count'));
+  var current = 0;
+  var step = Math.ceil(end / 80);
+  var timer = setInterval(function () {
+    current = current + step;
+    if (current >= end) {
+      current = end;
+      clearInterval(timer);
+    }
+    el.textContent = current;
+  }, 20);
+}
+
 
 // Function to check scroll position and trigger animations for elements in view
 function checkScroll() {
